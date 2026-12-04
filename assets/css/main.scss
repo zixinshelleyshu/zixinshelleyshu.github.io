@@ -45,16 +45,13 @@ search: false
     color: $text-color;
     font-size: clamp(1.15rem, calc(0.95rem + 0.85vw), 1.75rem);
     line-height: 1.3;
+    text-wrap: balance;
   }
 
   @include breakpoint($medium) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
+    align-items: end;
     gap: clamp(1.5rem, 4vw, 3.5rem);
-
-    > figcaption {
-      max-width: 19ch;
-    }
 
     &:nth-child(even) {
       > img {
