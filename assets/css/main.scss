@@ -7,3 +7,47 @@ search: false
 
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
+
+.life-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.life-gallery__item {
+  display: block;
+  margin: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    margin: 0;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 0.4rem;
+  }
+
+  figcaption {
+    margin: 0.55rem 0 0;
+    text-align: center;
+  }
+}
+
+.life-gallery__item--climbing img {
+  object-position: 50% 63%;
+}
+
+.life-gallery__item--fencing img {
+  object-position: 50% 38%;
+}
+
+@include breakpoint(max-width $small) {
+  .life-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .life-gallery__item img {
+    aspect-ratio: 4 / 3;
+  }
+}

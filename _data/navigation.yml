@@ -5,8 +5,8 @@ main:
   # - title: "About"
   #   url: https://mmistakes.github.io/minimal-mistakes/about/
   - title: "Research"
-  #   url: /year-archive/
+    url: /#research
   - title: "Life & Interests"
-  #   url: /collection-archive/
+    url: /life-interests/
   # - title: "Sitemap"
   #   url: /sitemap/
