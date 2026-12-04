@@ -1,5 +1,6 @@
 ---
 title: "Life & Interests"
+show_title: false
 layout: single
 permalink: /life-interests/
 classes: [wide, life-interests]

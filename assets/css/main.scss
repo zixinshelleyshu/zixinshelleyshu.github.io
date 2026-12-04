@@ -8,10 +8,6 @@ search: false
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
 
-.life-interests .page__title {
-  display: none;
-}
-
 .life-interests .life-intro {
   max-width: 40rem;
   font-family: $caption-font-family;
