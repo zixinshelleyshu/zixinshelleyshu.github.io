@@ -8,46 +8,70 @@ search: false
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
 
+.life-interests .page__title {
+  display: none;
+}
+
+.life-interests .life-intro {
+  max-width: 40rem;
+  font-family: $caption-font-family;
+  font-size: clamp(1.15rem, 1rem + 0.65vw, 1.55rem);
+  line-height: 1.45;
+}
+
 .life-gallery {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 1.5rem 0 2rem;
+  gap: clamp(2rem, 5vw, 4rem);
+  max-width: 27rem;
+  margin: 1.75rem 0 3rem;
+
+  @include breakpoint($medium) {
+    max-width: 50rem;
+    margin-top: 2.5rem;
+  }
 }
 
 .life-gallery__item {
-  display: block;
+  display: grid;
+  gap: 0.75rem;
   margin: 0;
 
-  img {
+  > img {
     display: block;
     width: 100%;
+    height: auto;
     margin: 0;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 0.4rem;
+    border-radius: 0.5rem;
   }
 
-  figcaption {
-    margin: 0.55rem 0 0;
-    text-align: center;
-  }
-}
-
-.life-gallery__item--climbing img {
-  object-position: 50% 63%;
-}
-
-.life-gallery__item--fencing img {
-  object-position: 50% 38%;
-}
-
-@include breakpoint(max-width $small) {
-  .life-gallery {
-    grid-template-columns: 1fr;
+  > figcaption {
+    margin: 0;
+    color: $text-color;
+    font-size: clamp(1.15rem, 0.95rem + 0.85vw, 1.75rem);
+    line-height: 1.3;
   }
 
-  .life-gallery__item img {
-    aspect-ratio: 4 / 3;
+  @include breakpoint($medium) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+
+    > figcaption {
+      max-width: 19ch;
+    }
+
+    &:nth-child(even) {
+      > img {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      > figcaption {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: end;
+        text-align: end;
+      }
+    }
   }
 }
